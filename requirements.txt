@@ -2,3 +2,5 @@ fastapi
 flask_sqlalchemy
 sqlalchemy
 uvicorn
+pydantic[email]
+pwdlib[argon2]
