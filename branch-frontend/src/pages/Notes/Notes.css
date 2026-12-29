@@ -1,38 +1,82 @@
-section {
-    margin: 32px;
+.notesPage {
+    min-width: var(--normal-width); /* Убедимся, что секция занимает всю ширину справа от сайдбара */
 }
 
+.notesHeader {
+    display: flex;
+    justify-content: space-between; /* Раскидывает h1 влево, а кнопку вправо */
+    align-items: center;            /* Выравнивает по вертикали по центру */
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.createNoteBtn {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    background: var(--accent);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+}
+
+.createNoteBtn:hover {
+    filter: brightness(1.1);
+}
+
+/* Сетка заметок с переносом */
 .notes {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap; /* Чтобы карточки переносились на новую строку */
+    gap: 20px; /* Заменяет margin у карточек и выглядит аккуратнее */
 }
 
+/* Карточка заметки */
 .note {
     display: flex;
     flex-direction: column;
-    margin: 16px;
+    width: 260px;
+    min-height: 220px;
+    max-height: 320px;
+    
+    background: #18181b;
+    border: 1px solid var(--accent, #3f3f46);
+    border-radius: 12px;
+    padding: 16px;
 
-    font-size: larger;
-
-    width: 240px;
-    height: 360px;
-
-    border: solid 2px var(--accent);
-    border-radius: var(--radius-sm);
-    padding: 8px;
-
-    transition: var(--transition);
+    transition: var(--transition, all 0.2s ease);
 }
 
 .note:hover {
-    transform: scale(1.1);
-    transition: var(--transition-fast);
+    transform: translateY(-4px); /* Сдвиг вверх смотрится приятнее и легче, чем scale(1.1) */
+    border-color: #6366f1;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    transition: var(--transition-fast, all 0.15s ease);
+}
+
+.note h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary, #fff);
+    margin-bottom: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .note p {
+    font-size: 14px;
+    color: var(--text-muted, #a1a1aa);
+    line-height: 1.5;
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 12;
-    line-clamp: 12;
+    -webkit-line-clamp: 8; /* Чуть уменьшил количество строк для баланса */
+    line-clamp: 8;
     overflow: hidden;
+    word-break: break-word;
+}
+
+.notesStatus {
+    color: var(--text-muted, #a1a1aa);
+    font-size: 15px;
 }

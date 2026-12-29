@@ -12,6 +12,8 @@ function Sidebar() {
                     <NavLink to="/chats">Чаты</NavLink>
                     <NavLink to="/notes">Заметки</NavLink>
                     <NavLink to="/tasks">Задачи</NavLink>
+
+                    <NavLink className="profile" to="/profile">Профиль</NavLink>
                 </nav>
             </aside>
         </div>

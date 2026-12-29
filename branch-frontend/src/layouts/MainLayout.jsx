@@ -6,7 +6,7 @@ function MainLayout() {
     return (
         <div className="app">
             <Sidebar />
-            <main>
+            <main className='main'>
                 <Outlet />
             </main>
         </div>

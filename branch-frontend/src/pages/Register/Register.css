@@ -1,0 +1,112 @@
+.authPage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 20px;
+}
+
+.authPage form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 520px;
+    padding: 32px;
+    background: #18181b; /* Темный фон (поменяй под свою тему) */
+    border: 1px solid #27272a;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    color: #f4f4f5;
+}
+
+.authPage h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+/* Сетка для инпутов (2 колонки на ПК, 1 на мобилках) */
+.fieldsGroup {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+@media (min-width: 640px) {
+    .fieldsGroup {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Красивые инпуты */
+.fieldsGroup input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 15px;
+    background: #27272a;
+    border: 1px solid #3f3f46;
+    border-radius: 8px;
+    color: #fff;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.fieldsGroup input::placeholder {
+    color: #a1a1aa;
+}
+
+.fieldsGroup input:focus {
+    border-color: #6366f1; /* Цвет акцента при фокусе (например, индиго) */
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+/* Сообщение об ошибке */
+.error {
+    color: #f87171;
+    font-size: 14px;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+/* Кнопка */
+.authPage form button[type="submit"] {
+    width: 100%;
+    max-width: 240px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+    background: #6366f1;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    margin-bottom: 16px;
+}
+
+.authPage form button[type="submit"]:hover:not(:disabled) {
+    background: #4f46e5;
+}
+
+.authPage form button[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Ссылка на вход */
+.authPage p {
+    font-size: 14px;
+    color: #a1a1aa;
+}
+
+.authPage p a {
+    color: #818cf8;
+    text-decoration: none;
+}
+
+.authPage p a:hover {
+    text-decoration: underline;
+}
